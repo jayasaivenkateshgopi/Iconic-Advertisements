@@ -34,6 +34,11 @@ jobs:
                   text = p.read_text()
                   for prefix in ('/original/', '/redesign/', '/chooser.css'):
                       text = text.replace(prefix, '/Iconic-Advertisements' + prefix)
+                  if p.suffix.lower() == '.html':
+                      import re
+                      text = re.sub(r'(href=[\"\']/Iconic-Advertisements/original/(?:[^\"\'?#]*/)?)' + r'([\"\'])', r'\1index.html\2', text)
+                      if 'original' in p.parts:
+                          text = text.replace('</head>', '<script>' + "(function(){function setup(){document.querySelectorAll('form.contactUsForm').forEach(function(f){f.removeAttribute('novalidate');var e=f.querySelector('[name=\"contact_email\"]');if(e)e.type='email';f.querySelectorAll('input:not([type=\"hidden\"]),textarea').forEach(function(i){i.setAttribute('aria-label',i.placeholder||i.name);});f.querySelectorAll('[type=\"submit\"]').forEach(function(b){b.textContent='Open email draft';});if(!f.querySelector('.email-note')){var n=document.createElement('p');n.className='email-note';n.textContent='Opens your email app. Review and send your message there.';f.appendChild(n);}});}document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var u=new URL(a.href);if(u.origin===location.origin&&u.pathname.startsWith('/Iconic-Advertisements/original/')){e.preventDefault();e.stopImmediatePropagation();if(u.pathname.endsWith('/'))u.pathname+='index.html';location.assign(u.href);}},true);document.addEventListener('submit',function(e){var f=e.target;if(!f.matches('form.contactUsForm'))return;e.preventDefault();e.stopImmediatePropagation();if(!f.reportValidity())return;var d=new FormData(f);var body='Name: '+(d.get('contact_name')||'')+'\\nPhone: '+(d.get('contact_phone')||'')+'\\nEmail: '+(d.get('contact_email')||'')+'\\n\\n'+(d.get('contact_message')||'');location.href='mailto:iconicadvertisers23@gmail.com?subject='+encodeURIComponent('Website enquiry')+'&body='+encodeURIComponent(body);},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();})();" + '</script></head>')
                   p.write_text(text)
           (out / '.nojekyll').touch()
           PY
