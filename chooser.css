@@ -1,0 +1,24 @@
+@font-face{font-family:Manrope;src:url('/redesign/media/manrope.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/redesign/media/space-grotesk.woff2') format('woff2');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3e9;color:#1b1b19;font:500 16px/1.45 Manrope,Arial,sans-serif}
+main{width:min(calc(100% - 44px),1120px);margin-inline:auto;padding-block:clamp(36px,8vw,105px)}
+.intro{margin-bottom:clamp(22px,5vw,52px)}
+.intro p{font-weight:800;font-size:.77rem;letter-spacing:.15em;margin:0 0 10px;color:#843c27}
+h1,h2{font-family:'Space Grotesk',Arial,sans-serif;line-height:1;letter-spacing:-.055em;margin:0}
+h1{font-size:clamp(2.75rem,7vw,6.75rem)}
+h2{font-size:clamp(1.6rem,3.6vw,3.25rem)}
+.versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,33px)}
+.version{display:grid;grid-template-rows:auto 1fr;color:inherit;text-decoration:none;border:1px solid #bdb5a6;background:#fffcf7}
+.preview{aspect-ratio:1.85;overflow:hidden;background:#262624;border-bottom:1px solid #bdb5a6}
+.preview img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.version:hover img{transform:scale(1.04)}
+.version:focus-visible{outline:3px solid #953e25;outline-offset:4px}
+.copy{padding:clamp(14px,2.6vw,27px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.copy p{margin:8px 0 0;color:#5e5851}
+.copy span{font-size:1.7rem;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;width:48px;height:48px;flex:none}
+.redesign{background:#191a19;border-color:#191a19;color:#fffcf2}
+.redesign .copy p{color:#d9d5ca}
+.redesign .copy span{color:#ff784f}
+@media(max-width:625px){.versions{grid-template-columns:1fr}.preview{aspect-ratio:2.35}.copy span{width:38px;height:38px;font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){.preview img{transition:none}.version:hover img{transform:none}}
